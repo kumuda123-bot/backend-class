@@ -1,6 +1,10 @@
 const express = require("express");
+const connectToDatabase = require("./db/db");
+const dotenv = require("dotenv");
+dotenv.config();
 const app = express();
-const PORT = 5070;
+connectToDatabase();
+const PORT = process.env.PORT ;
 app.listen(PORT, () =>{
     console.log(`Server is running on PORT ${PORT}`)
 });
